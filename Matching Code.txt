@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦁 Roar to Excellence: Integer Match Challenge</title>
+
+<style>
+:root{
+  --blue:#1e40af;
+  --orange:#f97316;
+  --gold:#fbbf24;
+  --light:#eff6ff;
+  --green:#22c55e;
+  --red:#ef4444;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(135deg,#dbeafe,#fde68a);
+  min-height:100vh;
+  text-align:center;
+  color:#1f2937;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+
+h1{
+  color:var(--blue);
+  margin-bottom:5px;
+}
+
+.subtitle{
+  color:#374151;
+  margin-bottom:20px;
+}
+
+.screen{
+  display:none;
+}
+
+.active{
+  display:block;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  padding:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+select, button{
+  padding:12px;
+  font-size:16px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+}
+
+button{
+  background:var(--orange);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  transform:scale(1.03);
+}
+
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+.stat{
+  background:white;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:bold;
+  min-width:130px;
+}
+
+.progress-container{
+  width:90%;
+  max-width:700px;
+  margin:15px auto;
+  background:#d1d5db;
+  border-radius:20px;
+  height:24px;
+}
+
+.progress-bar{
+  height:24px;
+  background:var(--green);
+  width:0%;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.board{
+  display:grid;
+  gap:10px;
+  justify-content:center;
+}
+
+.easy{
+  grid-template-columns:repeat(4,140px);
+}
+
+.medium{
+  grid-template-columns:repeat(6,130px);
+}
+
+.hard{
+  grid-template-columns:repeat(8,120px);
+}
+
+.game-card{
+  background:var(--orange);
+  color:white;
+  height:95px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:20px;
+  font-weight:bold;
+  padding:8px;
+  text-align:center;
+}
+
+.flipped{
+  background:white;
+  color:black;
+  border:2px solid var(--blue);
+}
+
+.matched{
+  background:var(--green);
+  color:white;
+}
+
+#message{
+  margin-top:20px;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.victory{
+  font-size:26px;
+  color:var(--blue);
+}
+
+.confetti{
+  font-size:40px;
+  animation:bounce .7s infinite alternate;
+}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-10px);}
+}
+
+@media(max-width:900px){
+  .easy,.medium,.hard{
+    grid-template-columns:repeat(4,100px);
+  }
+
+  .game-card{
+    height:80px;
+    font-size:16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="startScreen" class="screen active">
+  <div class="card">
+    <h1>🦁 Roar to Excellence</h1>
+    <p class="subtitle">Integer Match Challenge</p>
+
+    <h3>Select Difficulty</h3>
+    <select id="difficulty">
+      <option value="easy">Easy (8 Pairs)</option>
+      <option value="medium">Medium (12 Pairs)</option>
+      <option value="hard">Hard (16 Pairs)</option>
+    </select>
+
+    <h3>Select Timer</h3>
+    <select id="timerChoice">
+      <option value="30">30 Seconds</option>
+      <option value="60">1 Minute</option>
+      <option value="120" selected>2 Minutes</option>
+      <option value="300">5 Minutes</option>
+    </select>
+
+    <br>
+
+    <button onclick="startGame()">🚀 Start Game</button>
+
+    <h3>🏆 Best Score</h3>
+    <div id="bestScore">0</div>
+  </div>
+</div>
+
+<div id="gameScreen" class="screen">
+
+  <h1>🦁 Integer Match Challenge</h1>
+
+  <div class="stats">
+    <div class="stat">⏰ Time: <span id="timer">0</span></div>
+    <div class="stat">⭐ Score: <span id="score">0</span></div>
+    <div class="stat">✅ Matches: <span id="matches">0</span></div>
+  </div>
+
+  <div class="progress-container">
+    <div id="progressBar" class="progress-bar"></div>
+  </div>
+
+  <div id="board" class="board"></div>
+
+  <div id="message"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const easyPairs = [
+["-8","-10+2"],
+["5","8+(-3)"],
+["-12","-10+(-2)"],
+["10","8+2"],
+["-3","-7+4"],
+["0","-5+5"],
+["7","3+4"],
+["-15","-20+5"]
+];
+
+const mediumPairs = [
+...easyPairs,
+["|−8|","8"],
+["-9","-5+(-4)"],
+["12","15-3"],
+["-1","2+(-3)"]
+];
+
+const hardPairs = [
+...mediumPairs,
+["Opposite of 6","-6"],
+["|−12|","12"],
+["-20","-10+(-10)"],
+["15","20-5"]
+];
+
+let pairs=[];
+let score=0;
+let matches=0;
+let totalPairs=0;
+let timerInterval;
+let timeLeft=120;
+let firstCard=null;
+let secondCard=null;
+let lockBoard=false;
+
+document.getElementById("bestScore").textContent =
+localStorage.getItem("integerBestScore") || 0;
+
+function startGame(){
+
+document.getElementById("startScreen").classList.remove("active");
+document.getElementById("gameScreen").classList.add("active");
+
+const difficulty =
+document.getElementById("difficulty").value;
+
+timeLeft =
+parseInt(document.getElementById("timerChoice").value);
+
+if(difficulty==="easy") pairs=[...easyPairs];
+if(difficulty==="medium") pairs=[...mediumPairs];
+if(difficulty==="hard") pairs=[...hardPairs];
+
+totalPairs=pairs.length;
+
+score=0;
+matches=0;
+
+document.getElementById("score").textContent=0;
+document.getElementById("matches").textContent=0;
+document.getElementById("timer").textContent=timeLeft;
+
+buildBoard(difficulty);
+
+clearInterval(timerInterval);
+
+timerInterval=setInterval(()=>{
+
+timeLeft--;
+document.getElementById("timer").textContent=timeLeft;
+
+if(timeLeft<=0){
+clearInterval(timerInterval);
+endGame(false);
+}
+
+},1000);
+
+}
+
+function buildBoard(difficulty){
+
+const board=document.getElementById("board");
+
+board.className="board "+difficulty;
+
+let cards=[];
+
+pairs.forEach((pair,index)=>{
+
+cards.push({text:pair[0],pair:index});
+cards.push({text:pair[1],pair:index});
+
+});
+
+cards.sort(()=>Math.random()-0.5);
+
+board.innerHTML="";
+
+cards.forEach(cardData=>{
+
+const card=document.createElement("div");
+
+card.classList.add("game-card");
+
+card.textContent="?";
+
+card.dataset.pair=cardData.pair;
+
+card.addEventListener("click",()=>flipCard(card,cardData.text));
+
+board.appendChild(card);
+
+});
+
+}
+
+function flipCard(card,text){
+
+if(lockBoard) return;
+if(card.classList.contains("matched")) return;
+if(card===firstCard) return;
+
+card.textContent=text;
+card.classList.add("flipped");
+
+if(!firstCard){
+firstCard=card;
+return;
+}
+
+secondCard=card;
+lockBoard=true;
+
+checkMatch();
+
+}
+
+function checkMatch(){
+
+if(firstCard.dataset.pair===secondCard.dataset.pair){
+
+firstCard.classList.add("matched");
+secondCard.classList.add("matched");
+
+score++;
+matches++;
+
+document.getElementById("score").textContent=score;
+document.getElementById("matches").textContent=matches;
+
+updateProgress();
+
+resetSelection();
+
+if(matches===totalPairs){
+
+clearInterval(timerInterval);
+
+const timeBonus=Math.floor(timeLeft/5);
+score+=timeBonus;
+
+document.getElementById("score").textContent=score;
+
+endGame(true);
+
+}
+
+}else{
+
+setTimeout(()=>{
+
+firstCard.textContent="?";
+secondCard.textContent="?";
+
+firstCard.classList.remove("flipped");
+secondCard.classList.remove("flipped");
+
+resetSelection();
+
+},800);
+
+}
+
+}
+
+function resetSelection(){
+firstCard=null;
+secondCard=null;
+lockBoard=false;
+}
+
+function updateProgress(){
+
+const percent=(matches/totalPairs)*100;
+
+document.getElementById("progressBar").style.width=
+percent+"%";
+
+}
+
+function endGame(win){
+
+const best=
+Number(localStorage.getItem("integerBestScore")) || 0;
+
+if(score>best){
+
+localStorage.setItem("integerBestScore",score);
+
+}
+
+let message="";
+
+if(win){
+
+message=`
+<div class="confetti">🎉 🦁 🎉</div>
+<div class="victory">
+You Roared to Excellence!
+</div>
+<br>
+Final Score: ${score}<br>
+Bonus Time Points Earned! ⭐
+<br><br>
+<button onclick="location.reload()">
+Play Again
+</button>
+`;
+
+}else{
+
+message=`
+⏰ Time's Up!<br><br>
+Final Score: ${score}
+<br><br>
+<button onclick="location.reload()">
+Try Again
+</button>
+`;
+
+}
+
+document.getElementById("message").innerHTML=message;
+
+}
+
+</script>
+
+</body>
+</html>
