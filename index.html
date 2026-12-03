@@ -3,241 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🦁 Roar to Excellence: Integer Match Challenge</title>
+<title>🦁 Roar to Excellence - Integer Match Challenge</title>
 
 <style>
-:root{
-  --blue:#1e40af;
-  --orange:#f97316;
-  --gold:#fbbf24;
-  --light:#eff6ff;
-  --green:#22c55e;
-  --red:#ef4444;
-}
 
-*{
-  box-sizing:border-box;
+:root{
+--blue:#1e40af;
+--orange:#f97316;
+--green:#22c55e;
+--red:#ef4444;
 }
 
 body{
-  margin:0;
-  font-family:Arial, Helvetica, sans-serif;
-  background:linear-gradient(135deg,#dbeafe,#fde68a);
-  min-height:100vh;
-  text-align:center;
-  color:#1f2937;
+font-family:Arial, sans-serif;
+margin:0;
+background:linear-gradient(135deg,#dbeafe,#fed7aa);
+text-align:center;
 }
 
 .container{
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
+max-width:1200px;
+margin:auto;
+padding:20px;
 }
 
-h1{
-  color:var(--blue);
-  margin-bottom:5px;
+.card-panel{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,.2);
+margin-bottom:20px;
 }
 
-.subtitle{
-  color:#374151;
-  margin-bottom:20px;
-}
-
-.screen{
-  display:none;
-}
-
-.active{
-  display:block;
-}
-
-.card{
-  background:white;
-  border-radius:15px;
-  padding:20px;
-  box-shadow:0 4px 12px rgba(0,0,0,.15);
-}
-
-select, button{
-  padding:12px;
-  font-size:16px;
-  margin:10px;
-  border-radius:10px;
-  border:none;
+select,button{
+padding:10px;
+font-size:16px;
+border-radius:10px;
+margin:8px;
+border:none;
 }
 
 button{
-  background:var(--orange);
-  color:white;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-button:hover{
-  transform:scale(1.03);
+background:var(--orange);
+color:white;
+font-weight:bold;
+cursor:pointer;
 }
 
 .stats{
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:15px;
 }
 
 .stat{
-  background:white;
-  padding:12px 18px;
-  border-radius:12px;
-  font-weight:bold;
-  min-width:130px;
+background:white;
+padding:12px;
+border-radius:10px;
+font-weight:bold;
+min-width:120px;
 }
 
-.progress-container{
-  width:90%;
-  max-width:700px;
-  margin:15px auto;
-  background:#d1d5db;
-  border-radius:20px;
-  height:24px;
+.progress{
+width:90%;
+max-width:700px;
+margin:10px auto;
+background:#ddd;
+height:25px;
+border-radius:20px;
 }
 
 .progress-bar{
-  height:24px;
-  background:var(--green);
-  width:0%;
-  border-radius:20px;
-  transition:.3s;
+height:25px;
+width:0%;
+background:var(--green);
+border-radius:20px;
+transition:.3s;
 }
 
 .board{
-  display:grid;
-  gap:10px;
-  justify-content:center;
+display:grid;
+gap:10px;
+justify-content:center;
 }
 
 .easy{
-  grid-template-columns:repeat(4,140px);
+grid-template-columns:repeat(4,160px);
 }
 
 .medium{
-  grid-template-columns:repeat(6,130px);
+grid-template-columns:repeat(4,160px);
 }
 
 .hard{
-  grid-template-columns:repeat(8,120px);
+grid-template-columns:repeat(5,150px);
 }
 
-.game-card{
-  background:var(--orange);
-  color:white;
-  height:95px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  border-radius:10px;
-  cursor:pointer;
-  font-size:20px;
-  font-weight:bold;
-  padding:8px;
-  text-align:center;
+.card{
+background:var(--orange);
+color:white;
+padding:15px;
+height:90px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-weight:bold;
+font-size:20px;
+border-radius:10px;
+cursor:pointer;
+user-select:none;
 }
 
-.flipped{
-  background:white;
-  color:black;
-  border:2px solid var(--blue);
+.selected{
+outline:4px solid gold;
 }
 
-.matched{
-  background:var(--green);
-  color:white;
+.correct{
+background:var(--green);
+}
+
+.wrong{
+background:var(--red);
+}
+
+.hidden{
+display:none;
 }
 
 #message{
-  margin-top:20px;
-  font-size:22px;
-  font-weight:bold;
-}
-
-.victory{
-  font-size:26px;
-  color:var(--blue);
-}
-
-.confetti{
-  font-size:40px;
-  animation:bounce .7s infinite alternate;
-}
-
-@keyframes bounce{
-  from{transform:translateY(0);}
-  to{transform:translateY(-10px);}
+font-size:24px;
+font-weight:bold;
+margin-top:20px;
+color:var(--blue);
 }
 
 @media(max-width:900px){
-  .easy,.medium,.hard{
-    grid-template-columns:repeat(4,100px);
-  }
 
-  .game-card{
-    height:80px;
-    font-size:16px;
-  }
+.easy,.medium,.hard{
+grid-template-columns:repeat(2,150px);
 }
+
+}
+
 </style>
 </head>
+
 <body>
 
 <div class="container">
 
-<div id="startScreen" class="screen active">
-  <div class="card">
-    <h1>🦁 Roar to Excellence</h1>
-    <p class="subtitle">Integer Match Challenge</p>
+<div id="startScreen" class="card-panel">
 
-    <h3>Select Difficulty</h3>
-    <select id="difficulty">
-      <option value="easy">Easy (8 Pairs)</option>
-      <option value="medium">Medium (12 Pairs)</option>
-      <option value="hard">Hard (16 Pairs)</option>
-    </select>
+<h1>🦁 Roar to Excellence</h1>
+<h3>Integer Match Challenge</h3>
 
-    <h3>Select Timer</h3>
-    <select id="timerChoice">
-      <option value="30">30 Seconds</option>
-      <option value="60">1 Minute</option>
-      <option value="120" selected>2 Minutes</option>
-      <option value="300">5 Minutes</option>
-    </select>
+<select id="difficulty">
+<option value="easy">Easy (8 Cards)</option>
+<option value="medium">Medium (12 Cards)</option>
+<option value="hard">Hard (16 Cards)</option>
+</select>
 
-    <br>
+<select id="timerChoice">
+<option value="60">1 Minute</option>
+<option value="120" selected>2 Minutes</option>
+<option value="300">5 Minutes</option>
+</select>
 
-    <button onclick="startGame()">🚀 Start Game</button>
+<br>
 
-    <h3>🏆 Best Score</h3>
-    <div id="bestScore">0</div>
-  </div>
+<button onclick="startGame()">Start Game</button>
+
 </div>
 
-<div id="gameScreen" class="screen">
+<div id="gameArea" class="hidden">
 
-  <h1>🦁 Integer Match Challenge</h1>
+<div class="stats">
 
-  <div class="stats">
-    <div class="stat">⏰ Time: <span id="timer">0</span></div>
-    <div class="stat">⭐ Score: <span id="score">0</span></div>
-    <div class="stat">✅ Matches: <span id="matches">0</span></div>
-  </div>
+<div class="stat">
+⏰ Time: <span id="timer"></span>
+</div>
 
-  <div class="progress-container">
-    <div id="progressBar" class="progress-bar"></div>
-  </div>
+<div class="stat">
+⭐ Score: <span id="score">0</span>
+</div>
 
-  <div id="board" class="board"></div>
+<div class="stat">
+✅ Matches: <span id="matches">0</span>
+</div>
 
-  <div id="message"></div>
+</div>
+
+<div class="progress">
+<div id="progressBar" class="progress-bar"></div>
+</div>
+
+<div id="board" class="board"></div>
+
+<div id="message"></div>
+
+<button onclick="location.reload()">New Game</button>
 
 </div>
 
@@ -245,118 +212,120 @@ button:hover{
 
 <script>
 
-const easyPairs = [
-["-8","-10+2"],
-["5","8+(-3)"],
-["-12","-10+(-2)"],
-["10","8+2"],
-["-3","-7+4"],
-["0","-5+5"],
-["7","3+4"],
-["-15","-20+5"]
+const EASY = [
+["-8",-8],
+["-10 + 2",-8],
+["5",5],
+["8 + (-3)",5],
+["0",0],
+["-4 + 4",0],
+["7",7],
+["10 - 3",7]
 ];
 
-const mediumPairs = [
-...easyPairs,
-["|−8|","8"],
-["-9","-5+(-4)"],
-["12","15-3"],
-["-1","2+(-3)"]
+const MEDIUM = [
+...EASY,
+["-12",-12],
+["-10 + (-2)",-12],
+["9",9],
+["15 - 6",9]
 ];
 
-const hardPairs = [
-...mediumPairs,
-["Opposite of 6","-6"],
-["|−12|","12"],
-["-20","-10+(-10)"],
-["15","20-5"]
+const HARD = [
+...MEDIUM,
+["|−8|",8],
+["8",8],
+["Opposite of 6",-6],
+["-6",-6]
 ];
 
-let pairs=[];
-let score=0;
-let matches=0;
-let totalPairs=0;
-let timerInterval;
-let timeLeft=120;
+let cards=[];
 let firstCard=null;
 let secondCard=null;
-let lockBoard=false;
 
-document.getElementById("bestScore").textContent =
-localStorage.getItem("integerBestScore") || 0;
+let score=0;
+let matches=0;
+let totalMatches=0;
+
+let timeLeft=120;
+let timerInterval;
+
+function shuffle(array){
+
+for(let i=array.length-1;i>0;i--){
+
+let j=Math.floor(Math.random()*(i+1));
+
+[array[i],array[j]]=[array[j],array[i]];
+}
+
+return array;
+
+}
 
 function startGame(){
 
-document.getElementById("startScreen").classList.remove("active");
-document.getElementById("gameScreen").classList.add("active");
+document.getElementById("startScreen").classList.add("hidden");
+document.getElementById("gameArea").classList.remove("hidden");
 
-const difficulty =
+let difficulty =
 document.getElementById("difficulty").value;
 
 timeLeft =
 parseInt(document.getElementById("timerChoice").value);
 
-if(difficulty==="easy") pairs=[...easyPairs];
-if(difficulty==="medium") pairs=[...mediumPairs];
-if(difficulty==="hard") pairs=[...hardPairs];
-
-totalPairs=pairs.length;
-
-score=0;
-matches=0;
-
-document.getElementById("score").textContent=0;
-document.getElementById("matches").textContent=0;
 document.getElementById("timer").textContent=timeLeft;
 
-buildBoard(difficulty);
+if(difficulty==="easy") cards=[...EASY];
+if(difficulty==="medium") cards=[...MEDIUM];
+if(difficulty==="hard") cards=[...HARD];
 
-clearInterval(timerInterval);
+totalMatches=cards.length/2;
+
+renderBoard(difficulty);
 
 timerInterval=setInterval(()=>{
 
 timeLeft--;
+
 document.getElementById("timer").textContent=timeLeft;
 
 if(timeLeft<=0){
+
 clearInterval(timerInterval);
-endGame(false);
+
+document.getElementById("message").innerHTML=
+"⏰ Time's Up! Final Score: "+score;
+
+disableBoard();
 }
 
 },1000);
 
 }
 
-function buildBoard(difficulty){
+function renderBoard(difficulty){
+
+shuffle(cards);
 
 const board=document.getElementById("board");
 
 board.className="board "+difficulty;
 
-let cards=[];
-
-pairs.forEach((pair,index)=>{
-
-cards.push({text:pair[0],pair:index});
-cards.push({text:pair[1],pair:index});
-
-});
-
-cards.sort(()=>Math.random()-0.5);
-
 board.innerHTML="";
 
-cards.forEach(cardData=>{
+cards.forEach((item,index)=>{
 
-const card=document.createElement("div");
+let card=document.createElement("div");
 
-card.classList.add("game-card");
+card.className="card";
 
-card.textContent="?";
+card.textContent=item[0];
 
-card.dataset.pair=cardData.pair;
+card.dataset.value=item[1];
+card.dataset.index=index;
 
-card.addEventListener("click",()=>flipCard(card,cardData.text));
+card.onclick=()=>selectCard(card);
 
 board.appendChild(card);
 
@@ -364,22 +333,22 @@ board.appendChild(card);
 
 }
 
-function flipCard(card,text){
+function selectCard(card){
 
-if(lockBoard) return;
-if(card.classList.contains("matched")) return;
+if(card.classList.contains("correct")) return;
+
 if(card===firstCard) return;
 
-card.textContent=text;
-card.classList.add("flipped");
+card.classList.add("selected");
 
 if(!firstCard){
+
 firstCard=card;
 return;
+
 }
 
 secondCard=card;
-lockBoard=true;
 
 checkMatch();
 
@@ -387,10 +356,13 @@ checkMatch();
 
 function checkMatch(){
 
-if(firstCard.dataset.pair===secondCard.dataset.pair){
+if(firstCard.dataset.value===secondCard.dataset.value){
 
-firstCard.classList.add("matched");
-secondCard.classList.add("matched");
+firstCard.classList.remove("selected");
+secondCard.classList.remove("selected");
+
+firstCard.classList.add("correct");
+secondCard.classList.add("correct");
 
 score++;
 matches++;
@@ -400,97 +372,60 @@ document.getElementById("matches").textContent=matches;
 
 updateProgress();
 
-resetSelection();
+firstCard=null;
+secondCard=null;
 
-if(matches===totalPairs){
+if(matches===totalMatches){
 
 clearInterval(timerInterval);
 
-const timeBonus=Math.floor(timeLeft/5);
-score+=timeBonus;
+let bonus=Math.floor(timeLeft/5);
+
+score+=bonus;
 
 document.getElementById("score").textContent=score;
 
-endGame(true);
+document.getElementById("message").innerHTML=
+"🎉 YOU ROARED TO EXCELLENCE! 🦁<br>Final Score: "
++ score;
+
+disableBoard();
 
 }
 
 }else{
 
+firstCard.classList.add("wrong");
+secondCard.classList.add("wrong");
+
 setTimeout(()=>{
 
-firstCard.textContent="?";
-secondCard.textContent="?";
+firstCard.classList.remove("wrong","selected");
+secondCard.classList.remove("wrong","selected");
 
-firstCard.classList.remove("flipped");
-secondCard.classList.remove("flipped");
-
-resetSelection();
-
-},800);
-
-}
-
-}
-
-function resetSelection(){
 firstCard=null;
 secondCard=null;
-lockBoard=false;
+
+},600);
+
+}
+
 }
 
 function updateProgress(){
 
-const percent=(matches/totalPairs)*100;
+let percent=(matches/totalMatches)*100;
 
 document.getElementById("progressBar").style.width=
 percent+"%";
 
 }
 
-function endGame(win){
+function disableBoard(){
 
-const best=
-Number(localStorage.getItem("integerBestScore")) || 0;
-
-if(score>best){
-
-localStorage.setItem("integerBestScore",score);
-
-}
-
-let message="";
-
-if(win){
-
-message=`
-<div class="confetti">🎉 🦁 🎉</div>
-<div class="victory">
-You Roared to Excellence!
-</div>
-<br>
-Final Score: ${score}<br>
-Bonus Time Points Earned! ⭐
-<br><br>
-<button onclick="location.reload()">
-Play Again
-</button>
-`;
-
-}else{
-
-message=`
-⏰ Time's Up!<br><br>
-Final Score: ${score}
-<br><br>
-<button onclick="location.reload()">
-Try Again
-</button>
-`;
-
-}
-
-document.getElementById("message").innerHTML=message;
+document.querySelectorAll(".card").forEach(card=>{
+card.style.pointerEvents="none";
+});
 
 }
 
